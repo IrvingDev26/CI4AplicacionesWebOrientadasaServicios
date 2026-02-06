@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Vehiculos</title>
+</head>
+<body>
+<h1>Prueba de API Vehículos</h1>
+
+<button onclick="probarPost()">Probar POST (Crear)</button>
+<button onclick="probarPut()">Probar PUT (Editar)</button>
+<button onclick="probarDelete()">Probar DELETE (Borrar)</button>
+
+<script>
+    const baseUrl = 'http://localhost/CI4/vehiculos';
+
+    // 1. Probar POST
+    function probarPost() {
+        fetch(baseUrl, { method: 'POST' })
+            .then(response => response.json())
+            .then(data => alert("POST Respuesta: " + data.message));
+    }
+
+    // 2. Probar PUT (ID 1)
+    function probarPut() {
+        fetch(baseUrl + '/1', { method: 'PUT' })
+            .then(response => response.json())
+            .then(data => alert("PUT Respuesta: " + data.message));
+    }
+
+    // 3. Probar DELETE (ID 1)
+    function probarDelete() {
+        fetch(baseUrl + '/1', { method: 'DELETE' })
+            .then(response => response.json())
+            .then(data => alert("DELETE Respuesta: " + data.message));
+    }
+</script>
+</body>
+</html>
